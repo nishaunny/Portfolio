@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nisha Unnikrishnanunny – Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14263a; --ink-soft:#44546a; --paper:#f4f7fa; --panel:#ffffff;
+  --saffron:#e8a317; --saffron-soft:#fbeccb; --lotus:#a8325e; --line:#d5dde6;
+  --hero-bg:#14263a; --hero-ink:#f4f7fa; --hero-soft:#b9c6d6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#e8eef5; --ink-soft:#a9b7c8; --paper:#0e1a28; --panel:#152638;
+    --saffron:#f0b43a; --saffron-soft:#3a3118; --lotus:#e56b98; --line:#2a3f55;
+    --hero-bg:#0a131e; --hero-ink:#f4f7fa; --hero-soft:#a9b7c8;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e8eef5; --ink-soft:#a9b7c8; --paper:#0e1a28; --panel:#152638;
+  --saffron:#f0b43a; --saffron-soft:#3a3118; --lotus:#e56b98; --line:#2a3f55;
+  --hero-bg:#0a131e; --hero-ink:#f4f7fa; --hero-soft:#a9b7c8;
+}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:4.5rem 0 3.5rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;
+  border:2px solid var(--saffron);opacity:.35}
+.hero::before{content:"";position:absolute;right:-30px;top:-30px;width:220px;height:220px;border-radius:50%;
+  border:2px solid var(--lotus);opacity:.5}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;letter-spacing:-.02em;max-width:12ch}
+.hero .lede{font-size:clamp(1.15rem,2.2vw,1.45rem);color:var(--hero-soft);max-width:34em;margin:1.25rem 0 0}
+.hero .meta{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;color:var(--hero-soft);font-size:.95rem}
+.hero .meta a{text-decoration-color:var(--saffron);text-underline-offset:3px}
+
+/* role switcher */
+.switch{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)}
+.switch .wrap{display:flex;gap:.5rem;align-items:center;overflow-x:auto;padding-top:.75rem;padding-bottom:.75rem}
+.switch .lbl{font-size:.9rem;color:var(--ink-soft);white-space:nowrap;margin-right:.25rem}
+.chip{font:500 .92rem "Instrument Sans",sans-serif;border:1.5px solid var(--line);background:transparent;color:var(--ink);
+  padding:.4rem .9rem;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--saffron);border-color:var(--saffron);color:#14263a;font-weight:600}
+.fit{background:var(--saffron-soft);border-left:5px solid var(--saffron);padding:1.25rem 1.5rem;margin:2rem 0 0;border-radius:0 8px 8px 0}
+.fit h2{font-size:1.35rem;margin-bottom:.5rem}
+.fit ul{margin:.5rem 0 0;padding-left:1.2rem}
+.fit li{margin:.25rem 0}
+
+section{padding:3.5rem 0 0}
+section>.wrap>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.5rem}
+.sub{color:var(--ink-soft);max-width:44em;margin:0 0 1.75rem}
+
+/* dimming for role focus */
+body[data-role]:not([data-role="all"]) [data-tags]:not(.on){opacity:.45}
+[data-tags]{transition:opacity .25s}
+
+/* strengths */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem 2rem}
+.pillar{border-top:3px solid var(--ink);padding-top:.75rem}
+.pillar h3{font-size:1.25rem;margin-bottom:.4rem}
+.pillar p{margin:0;color:var(--ink-soft);font-size:1rem}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 1.5rem;border-left:2px solid var(--line)}
+.tl>li{position:relative;padding:0 0 2.25rem 1.25rem}
+.tl>li::before{content:"";position:absolute;left:-1.5rem;top:.55rem;width:12px;height:12px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--saffron);margin-left:-7px}
+.tl h3{font-size:1.4rem}
+.tl .where{color:var(--ink-soft);font-size:.95rem;margin:.15rem 0 .6rem}
+.tl ul{margin:0;padding-left:1.1rem}
+.tl li li{margin:.3rem 0}
+.tl .tag{display:inline-block;font-size:.8rem;background:var(--saffron-soft);padding:.05rem .55rem;border-radius:4px;margin-left:.4rem;vertical-align:middle}
+details.older{border-top:1px solid var(--line);padding-top:1rem}
+details.older summary{cursor:pointer;font-weight:600}
+.older-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem 2rem;margin-top:1.25rem}
+.older-grid h3{font-size:1.1rem}
+.older-grid p{margin:.2rem 0 0;font-size:.97rem;color:var(--ink-soft)}
+
+/* work stories */
+.story{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;padding:1.5rem 0;border-top:1px solid var(--line)}
+@media(min-width:760px){.story{grid-template-columns:230px minmax(0,1fr);gap:2rem}}
+.story h3{font-size:1.25rem}
+.story .k{color:var(--ink-soft);font-size:.92rem}
+.story p{margin:0 0 .6rem;max-width:62ch}
+.story ul{margin:.3rem 0 0;padding-left:1.1rem}
+
+/* skill table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top;font-size:.98rem}
+th{font-family:"Fraunces",serif;font-weight:600;width:25%}
+
+/* impact */
+.impact{background:var(--hero-bg);color:var(--hero-ink);padding:3.5rem 0;margin-top:3.5rem}
+.impact h2{color:var(--hero-ink)}
+.impact .sub{color:var(--hero-soft)}
+.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.impact h3{font-size:1.3rem;color:var(--saffron);margin-bottom:.5rem}
+.impact p{margin:0 0 .6rem;color:var(--hero-soft)}
+.impact strong{color:var(--hero-ink);font-weight:600}
+
+/* achievements */
+.ach{columns:2 320px;column-gap:2.5rem}
+.ach h3{font-size:1.15rem;margin:1.5rem 0 .4rem;break-after:avoid}
+.ach h3:first-child{margin-top:0}
+.ach ul{margin:0;padding-left:1.1rem}
+.ach li{margin:.3rem 0;break-inside:avoid}
+
+.certs{display:flex;flex-wrap:wrap;gap:.6rem}
+.cert{border:1.5px solid var(--ink);border-radius:6px;padding:.45rem .85rem;font-size:.95rem}
+
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem 2rem}
+.edu h3{font-size:1.15rem}
+.edu p{margin:.2rem 0 0;color:var(--ink-soft);font-size:.97rem}
+
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.proj h3{font-size:1.2rem;margin-bottom:.4rem}
+.proj p{margin:0 0 .5rem;color:var(--ink-soft);font-size:1rem}
+.proj a{font-size:.92rem;text-underline-offset:3px;text-decoration-color:var(--saffron)}
+
+footer{margin-top:4rem;background:var(--hero-bg);color:var(--hero-ink);padding:3rem 0 calc(3rem + env(safe-area-inset-bottom,0px))}
+footer h2{font-size:2rem}
+footer p{color:var(--hero-soft);max-width:36em}
+footer .links{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin-top:1rem}
+footer a{text-decoration-color:var(--saffron);text-underline-offset:4px}
+
+@media print{
+  .switch,.hero::before,.hero::after{display:none}
+  body[data-role]:not([data-role="all"]) [data-tags]:not(.on){opacity:1}
+  .hero,.impact,footer{background:#fff;color:#000}
+  .hero .lede,.hero .meta,.impact p,.impact h2,.impact h3,.impact strong,footer p{color:#000}
+  section{break-inside:auto;padding-top:1.5rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-tags]{transition:none}}
+</style>
+</head>
+<body data-role="all">
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Nisha Unnikrishnanunny</h1>
+    <p class="lede">Quality engineer, technical writer, trainer and team lead, now building a career in cybersecurity. I find what breaks, explain it clearly, and help people learn from it.</p>
+    <div class="meta">
+      <span>Cochin, Kerala, India</span>
+      <a href="mailto:nisha.unni@yahoo.com">nisha.unni@yahoo.com</a>
+      <a href="tel:+919946744432">+91 99467 44432</a>
+      <a href="https://www.linkedin.com/in/nisha-unnikrishnanunny-48418018/">LinkedIn</a>
+      <a href="https://unnisnishawrites.blogspot.com/">Blog</a>
+    </div>
+  </div>
+</header>
+
+<nav class="switch" aria-label="Read this portfolio for a role">
+  <div class="wrap" id="chips">
+    <span class="lbl">Read this portfolio as a fit for:</span>
+    <button class="chip" data-r="all" aria-pressed="true">Full view</button>
+    <button class="chip" data-r="lead" aria-pressed="false">Leadership</button>
+    <button class="chip" data-r="qa" aria-pressed="false">QA Tester</button>
+    <button class="chip" data-r="tw" aria-pressed="false">Technical Writer</button>
+    <button class="chip" data-r="cw" aria-pressed="false">Cybersecurity Writer</button>
+    <button class="chip" data-r="soc" aria-pressed="false">SOC Analyst</button>
+    <button class="chip" data-r="edu" aria-pressed="false">English Teacher</button>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="fit" id="fit" aria-live="polite">
+    <h2 id="fitTitle">Who I am</h2>
+    <p id="fitText" style="margin:0">Over 7 years in software quality, plus earlier careers in technical writing, aviation data and game design. In 2026 I complete an MCA in Cyber Security, so I bring a tester’s eye for detail and a writer’s habit of making things clear. Choose a role above to see the evidence that matters most for it.</p>
+    <ul id="fitList"></ul>
+  </div>
+</div>
+
+<section id="strengths">
+  <div class="wrap">
+    <h2>What I bring</h2>
+    <p class="sub">Four strengths that show up in every role I have held.</p>
+    <div class="pillars">
+      <div class="pillar" data-tags="qa soc cw"><h3>I test until it makes sense</h3><p>Functional, regression, API, database, volume and exploratory testing, both manual and automated. I report what I see and retest until it is fixed.</p></div>
+      <div class="pillar" data-tags="tw cw edu lead"><h3>I explain things clearly</h3><p>User manuals, help documents, user guides, training material and a published book. I write for the person who has to use the thing.</p></div>
+      <div class="pillar" data-tags="lead edu"><h3>I help teams and newcomers grow</h3><p>I led a group of 7, trained new QA joiners on business flow and retail concepts, and represented the team in client meetings.</p></div>
+      <div class="pillar" data-tags="edu lead tw"><h3>I build AI tools for learning</h3><p>MindMate AI, a reading assistant for autistic students, and QuizMitra AI, a voice-first quiz app, both built around education.</p></div>
+      <div class="pillar" data-tags="soc cw qa"><h3>I am moving into security</h3><p>MCA in Cyber Security (2026), hands-on labs with Nmap, Wireshark, Burp Suite, Metasploit and Nikto, and a project on session authentication attacks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="wrap">
+    <h2>How I work, and what colleagues say</h2>
+    <p class="sub">Two principles I live by, and feedback from LinkedIn recommendations.</p>
+    <div class="pillars">
+      <div class="pillar" data-tags="qa soc cw edu"><h3>You learn when you ask a lot of questions</h3><p>Curiosity is how I understand a product, a client’s need or an attack technique.</p></div>
+      <div class="pillar" data-tags="lead cw tw"><h3>Be fearless and think out of the box</h3><p>I propose ideas, from UX concepts to project entries, even when the answer is not obvious.</p></div>
+      <div class="pillar" data-tags="lead qa"><h3>A manager at UST</h3><p>Describes me as hardworking and committed to the quality of deliverables, and an asset to any team.</p></div>
+      <div class="pillar" data-tags="lead tw edu"><h3>A colleague from the Implementation Analyst role</h3><p>Credits me with attentive listening, creative problem solving and competent communication, which strengthened the team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Career path</h2>
+    <p class="sub">Most recent first.</p>
+    <ol class="tl">
+      <li data-tags="qa lead soc">
+        <h3>Tester III, Software Testing <span class="tag">Current</span></h3>
+        <div class="where">HealthEdge · Cochin · Aug 2025 to present</div>
+        <ul>
+          <li>Test APIs manually and with automation, on a project that covers the API endpoints for most of the healthcare products.</li>
+          <li>Test the Workflow+ product through the UI, automation and regression. Workflow+ works in sync with HRP to clear workbasket claims.</li>
+          <li>Run automation scripts in Java and Selenium, and check that new changes do not break existing behaviour.</li>
+          <li>Retest client-side observations and take ownership of testing tasks so they finish on time, coordinating with the team to resolve issues.</li>
+        </ul>
+      </li>
+      <li data-tags="qa lead edu tw">
+        <h3>QA Tester: Automation Support, Functional and Manual</h3>
+        <div class="where">UST Global · Cochin · Aug 2021 to Aug 2025</div>
+        <ul>
+          <li>Ran sanity, regression, functional, UI, client-end and exploratory testing, and executed the Selenium and Java automation suite.</li>
+          <li>Added new functionality as scenarios in the automation suite, and wrote Gherkin feature files for Cucumber.</li>
+          <li>Worked on a data migration project for Walmart Sam’s Club, testing a Reverse Sync application that updates the old Item Link system from the new Riversand MDM system.</li>
+          <li>Ran volume tests by publishing bulk JSON to an API endpoint with a Java program, then analysed performance with Dynatrace, Kubernetes, Postman and SQL queries.</li>
+          <li>Trained new QA joiners on the business flow, retail concepts and what to test.</li>
+          <li>Joined sprint planning and story point estimation, and reported work status daily to the lead.</li>
+          <li>Took part in Agile Scrum, knowledge transfer and QA meetings for the Sam’s Club project, including requirements analysis for test cases, feature file creation and defect discussions.</li>
+          <li>Looked into issues after automation suite runs, and handled some Java development tasks such as Sonar fixes.</li>
+        </ul>
+      </li>
+      <li data-tags="lead tw qa">
+        <h3>Software Developer, Implementation Analyst and Assistant Lead</h3>
+        <div class="where">E-commerce store implementation for Xerox · Feb 2020 to Mar 2021</div>
+        <ul>
+          <li>Led a group of 7 on a customer e-commerce store build, running sprint planning and supporting task breakdown and brainstorming.</li>
+          <li>Represented the team in meetings with the client and the Xerox implementation manager.</li>
+          <li>Wrote user guides for the stores, plus clarification and concept-gathering documents after requirement analysis.</li>
+          <li>Tested the implementation, ran SQL data checks, and confirmed changes matched user requirements.</li>
+          <li>Contributed technical problem-solving ideas, and supported the team with data collection, analysis and documentation.</li>
+        </ul>
+      </li>
+      <li data-tags="tw edu">
+        <h3>Business Intelligence Analyst</h3>
+        <div class="where">Sieva Networks Solutions · Trivandrum · Jun 2019 to Nov 2019</div>
+        <ul>
+          <li>Supported customers for Sieva’s GPS products through ZenDesk, and kept product and customer data in Excel and the database.</li>
+          <li>Prepared product manuals, reference documents and presentations for user training.</li>
+        </ul>
+      </li>
+    </ol>
+    <details class="older" data-tags="tw lead edu">
+      <summary>Earlier roles (2004 to 2014)</summary>
+      <div class="older-grid">
+        <div><h3>Technical Writer, NeST Information Technologies</h3><p>Oct 2013 to Oct 2014 · Cochin. Wrote the user manual and help documents for Flight Quality Studio (FliQS), software for flight data analysis and aircraft performance monitoring. Validated processed data and supported product testing.</p></div>
+        <div><h3>Content Developer and Game Designer, Chayowo Games</h3><p>Mar 2011 to Jun 2011 · Cochin. Researcher and concept writer for a PC game, written up on Big Fish Games. Wrote game design documents, newsletter and website content, and assisted HR during campus recruitment.</p></div>
+        <div><h3>Senior Technical Assistant, Emirates Airlines</h3><p>May 2007 to Apr 2009 · Dubai. Part of the move from the EMPACS system to ULTRAMAIN in Emirates Engineering. Gathered, cross-checked and validated data for the new system, tested it, and wrote training documents for users.</p></div>
+        <div><h3>College intern, MAPS Geosystems</h3><p>Jul 2005 to Jan 2006 · Sharjah. Designed, built and tested a web map service (WMS Host) for the ESRI Image Server project in VB.Net on IIS, to OGC standards, with UML design documents.</p></div>
+        <div data-tags="edu"><h3>Teaching assistant, school programmes</h3><p>Assisted the teacher with curriculum activities and class arrangements, came up with ideas for school programmes, and encouraged students and teachers to use art and craft techniques.</p></div>
+        <div><h3>College intern, ETA-ASCON</h3><p>Jun 2004 to Aug 2004 · Dubai. Built a steel management database for the Central Stores and Purchase department, with VB at the front and MS Access behind, and documented it.</p></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Work I am proud of</h2>
+    <p class="sub">Four pieces of work, told as short stories.</p>
+
+    <article class="story" data-tags="qa">
+      <div><h3>Testing a data migration for Sam’s Club</h3><div class="k">QA · UST Global</div></div>
+      <div>
+        <p>An old retail item system was being retired, and a new MDM system was taking over. A Reverse Sync application in the middle kept the old system updated from the new one.</p>
+        <p>As a tester on the Reverse Sync team, I checked the item JSONs, used Postman and SQL to verify the data, and retested after fixes. The goal was for the old system to stay correct until it was switched off.</p>
+      </div>
+    </article>
+
+    <article class="story" data-tags="qa soc">
+      <div><h3>Volume testing at an API endpoint</h3><div class="k">Performance · UST Global</div></div>
+      <div>
+        <p>To see how the application behaved under heavy load, I published bulk JSON to the endpoint with a Java program. I then read the Dynatrace logs, ran SQL queries for database checks, and used Kubernetes tooling and Postman during several rounds of testing.</p>
+        <p>I documented the results so the team could act on them. This log-reading habit is the same skill I am now applying to security log analysis.</p>
+      </div>
+    </article>
+
+    <article class="story" data-tags="lead tw">
+      <div><h3>Leading an e-commerce store build for Xerox</h3><div class="k">Leadership · Feb 2020 to Mar 2021</div></div>
+      <div>
+        <p>As assistant lead, I guided a team of 7 through sprint planning and implementation, worked with the automation team to set up store functions, and spoke for the team in client meetings.</p>
+        <p>I also wrote the user guides and requirement clarification documents, so the people using the stores had clear instructions.</p>
+      </div>
+    </article>
+
+    <article class="story" data-tags="tw cw">
+      <div><h3>Documenting flight data software</h3><div class="k">Technical writing · NeST</div></div>
+      <div>
+        <p>FliQS analyses flight data and monitors aircraft performance. My job was to explain its features and concepts in a user manual and help documents, and to validate the data it processed against customer questions.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <h2>Cybersecurity</h2>
+    <p class="sub">Postgraduate study with hands-on practice. I am early in this field, and I bring years of testing discipline to it.</p>
+    <div class="scroll">
+      <table data-tags="soc cw">
+        <tr><th>Education</th><td>MCA in Cyber Security, Amrita Ahead (Amrita University), expected 2026. Subjects: Network Security, Web Application Security, VAPT, Python Scripting, Machine Learning, Incident Response, Cloud Security.</td></tr>
+        <tr><th>Tools</th><td>Nmap, Wireshark, Burp Suite, Metasploit Framework, Nikto, on Kali Linux.</td></tr>
+        <tr><th>Practice</th><td>Vulnerability assessment, penetration testing, network security, log analysis and TryHackMe labs.</td></tr>
+        <tr><th>Scripting</th><td>Python (basic), Bash and SQL. PowerShell scripting and Linux familiarity.</td></tr>
+        <tr><th>Certificates</th><td>Coursera: Cybersecurity Case Studies and Capstone Project; Google Cloud Fundamentals: Core Infrastructure; Microsoft Azure Fundamentals (AZ-900).</td></tr>
+        <tr><th>Research</th><td>Submitted a paper titled “Brain Rot” for review at the ICSRF 2025 sustainability conference at Amrita University.</td></tr>
+      </table>
+    </div>
+    <article class="story" data-tags="soc cw">
+      <div><h3>Session authentication and attacks</h3><div class="k">MCA project</div></div>
+      <div>
+        <p>I studied how session authentication works and how it is attacked, using Kali Linux, DVWA and Burp Suite. I went further through PortSwigger’s learning material.</p>
+        <p>Why it matters for a SOC or writing role: understanding how an attack works makes it much easier to spot in logs and to explain to others.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">AI, personal and training projects, with code on GitHub.</p>
+    <div class="proj">
+      <div data-tags="edu lead tw"><h3>MindMate AI: reading assistant for autistic students</h3><p>An extension of the Aasha idea. I created an agentic AI reading tool that reads passages aloud and helps students understand the meaning of what they want to learn. The idea was submitted as a poster presentation for the Bengaluru AI Summit (17 to 19 November 2026).</p><a href="https://github.com/nishaunny/MindMateAI">View on GitHub</a></div>
+      <div data-tags="edu lead"><h3>QuizMitra AI: voice-first quiz app</h3><p>My entry for the Scaler × Wispr Flow hackathon, India Runs on Voice, built and deployed with Gemini App Studio on the Education theme. Users pick a topic and a language and get quiz questions. It was not selected for the Grand Finale, and it taught me how to ship a working AI app quickly.</p><a href="https://github.com/nishaunny/QuizMitraAI">View on GitHub</a> · <a href="https://hackos.scaler.com/wispr/">Hackathon page</a></div>
+      <div data-tags="soc cw qa"><h3>Co-WIN slot finder</h3><p>During the pandemic, first-dose vaccine slots in Kerala were scarce. I found the public API behind the government registration site and wrote a Python program that called it for a date range to check for vacant slots.</p></div>
+      <div data-tags="edu lead tw"><h3>Aasha, an educational app</h3><p>Built for ICFOSS Android training. It supports creative learning for autistic children aged 6 to 8, with a small set of functions, and later inspired MindMate AI.</p><a href="https://github.com/nishaunny/ProjectAasha">View on GitHub</a></div>
+      <div data-tags="qa"><h3>Java full stack assignments</h3><p>From the StackRoute NIIT bootcamp at UST: HTML, CSS, JavaScript, Bootstrap, Angular, Java and Spring Boot, including a live score app.</p><a href="https://github.com/nishaunny/JavaprojectLiveScoreApp">Live score app</a> · <a href="https://github.com/nishaunny/Training">Training repo</a></div>
+      <div data-tags="tw"><h3>HTML and CSS mini projects</h3><p>Small web pages built to practise front-end basics.</p><a href="https://github.com/nishaunny/Nishasminiproj">View on GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="impact" id="community">
+  <div class="wrap">
+    <h2>Giving back</h2>
+    <p class="sub">CSR, volunteering and community work, drawn from my resume and LinkedIn profile.</p>
+    <div class="impact-grid">
+      <div data-tags="lead edu">
+        <h3>CSR: Adopt a School</h3>
+        <p>I coordinated the needs and activities for the school visits in UST’s Adopt a School CSR initiative, and received the UStar appreciation award at project-account level for contributing to it.</p>
+        <p><strong>What it shows:</strong> I volunteer my time for education alongside project delivery, which supports my interest in teaching.</p>
+      </div>
+      <div data-tags="lead tw">
+        <h3>UN gender-based issues project idea</h3>
+        <p>I submitted a project idea to an online challenge on TechGig, on solutions for gender-based issues linked to the United Nations.</p>
+        <p><strong>What it shows:</strong> I use my technical skills to propose solutions to social problems.</p>
+      </div>
+      <div data-tags="edu soc">
+        <h3>Technology for children and for the public</h3>
+        <p>Aasha and the MindMate AI reading assistant support autistic children’s learning. The Co-WIN program helped people in Kerala find scarce vaccine slots.</p>
+        <p><strong>What it shows:</strong> I build small tools that solve a real person’s problem.</p>
+      </div>
+      <div data-tags="lead edu">
+        <h3>Women in the workplace</h3>
+        <p>I was selected as one of 8 of 15 chosen employees in the second-last round of the HealthEdge LeadHer contest for women developing leadership skills, and joined UST’s WinIT programme for women in 2021.</p>
+        <p><strong>What it shows:</strong> I invest in growing as a leader and in supporting others.</p>
+      </div>
+      <div data-tags="edu tw lead">
+        <h3>Sharing knowledge</h3>
+        <p>I trained new QA joiners at UST and published a life stories book, “Spiral Anecdotes”, through Notion Press on Amazon and Flipkart. I also keep a blog.</p>
+        <p><strong>What it shows:</strong> I teach, write and share what I learn.</p>
+      </div>
+      <div data-tags="lead">
+        <h3>Health and discipline</h3>
+        <p>I ran a 5K marathon in Thrissur and a 7K in Cochin, and my interests include Bharatnatyam and Kalari.</p>
+        <p><strong>What it shows:</strong> I train with consistency and finish what I start.</p>
+      </div>
+      <div data-tags="edu lead">
+        <h3>Project Ganitham: teaching maths online</h3>
+        <p>I mentored and taught maths concepts online to 10th-standard students, using a curriculum set up in a creative, different way.</p>
+        <p><strong>What it shows:</strong> I can teach remotely, plan lessons and keep young learners engaged.</p>
+      </div>
+      <div data-tags="lead">
+        <h3>Flood relief in Cochin</h3>
+        <p>I joined a team that kept meals flowing to the camps opened for flood relief in parts of Cochin. It taught me lessons I would not have learned otherwise.</p>
+        <p><strong>What it shows:</strong> I step up in a crisis and work with a team on the ground.</p>
+      </div>
+      <div data-tags="lead">
+        <h3>Republic Day tree planting</h3>
+        <p>I took part in UST’s Republic Day CSR initiative to plant more than 4,000 trees at the College of Engineering, Cherthala.</p>
+        <p><strong>What it shows:</strong> I contribute to environmental and community causes through my workplace.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="achievements">
+  <div class="wrap">
+    <h2>Achievements and awards</h2>
+    <p class="sub">Recognition from employers, competitions and community events.</p>
+    <div class="ach">
+      <h3 data-tags="lead">Leadership recognition</h3>
+      <ul data-tags="lead">
+        <li>HealthEdge LeadHer contest: selected among 8 of 15 chosen employees in the second-last round.</li>
+        <li>UST Next Gen Leadership Contest 2022: cleared the 2nd round out of 100 chosen employees.</li>
+        <li>UST WinIT programme (2021), a training journey for women in the workplace.</li>
+        <li>UST Value Champion contest, as part of Pre-FD (foundation day), 2023.</li>
+      </ul>
+      <h3 data-tags="qa lead">Quality and delivery</h3>
+      <ul data-tags="qa lead">
+        <li>Key contributor to UST Best of US in 2022 and 2023 (project-level competitions).</li>
+        <li>Won a token of appreciation from Moolya for finding bugs while testing a new webpage UI.</li>
+        <li>Took part in the Unlock Agile 2020 quiz on agile ways of working.</li>
+      </ul>
+      <h3 data-tags="lead tw">Ideas and innovation</h3>
+      <ul data-tags="lead tw">
+        <li>Contributed a UX design idea to an internal Walmart competition at UST.</li>
+        <li>Recognised as one of the Top Ideators in the Global Open Finance Challenge, earning UStar points.</li>
+        <li>Submitted MindMate AI as a poster presentation for the Bengaluru AI Summit, 17 to 19 November 2026.</li>
+        <li>Took part in the Scaler × Wispr Flow voice-first AI hackathon with a deployed quiz app.</li>
+        <li>Took part in the T-shirt design challenge run by Akshay Saini on LinkedIn (2021).</li>
+      </ul>
+      <h3 data-tags="lead edu">Awards</h3>
+      <ul data-tags="lead edu">
+        <li>UStar appreciation award for the CSR Adopt a School initiative.</li>
+        <li>UStar points for the best Women’s Day video submission (2022).</li>
+        <li>UStar points and a prize for a quiz win.</li>
+        <li>Participation certificates in two online classical dance competitions.</li>
+      </ul>
+      <h3 data-tags="edu tw">Writing and arts</h3>
+      <ul data-tags="edu tw">
+        <li>Published “Spiral Anecdotes” with Notion Press.</li>
+        <li>Group dance performance at the UST foundation day event, 2022.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <h2>Certifications</h2>
+    <p class="sub">Formal learning across testing, cloud, security and teaching.</p>
+    <div class="certs">
+      <span class="cert" data-tags="qa">ISTQB Foundation Level</span>
+      <span class="cert" data-tags="soc cw">Coursera: Cybersecurity Case Studies and Capstone</span>
+      <span class="cert" data-tags="soc">Google Cloud Fundamentals: Core Infrastructure</span>
+      <span class="cert" data-tags="soc">Microsoft Azure Fundamentals (AZ-900), Mar 2021</span>
+      <span class="cert" data-tags="qa">Full Stack Java, StackRoute (UST bootcamp)</span>
+      <span class="cert" data-tags="edu">TESOL/TEFL, Mar 2018</span>
+      <span class="cert" data-tags="qa">Android App Development basics, ICFOSS, Oct 2019</span>
+      <span class="cert" data-tags="soc">AWS Business Professional (Digital)</span>
+      <span class="cert" data-tags="soc">AWS Cloud Economics</span>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education and languages</h2>
+    <div class="edu" style="margin-top:1.25rem">
+      <div><h3>MCA in Cyber Security</h3><p>Amrita Ahead, Amrita University. CGPA 6.6. Expected 2026.</p></div>
+      <div><h3>B.E. (Hons.) in Computer Science</h3><p>BITS Pilani, Dubai Campus. CGPA 7.44. 2006.</p></div>
+      <div><h3>CBSE Class 12 and Class 10</h3><p>Indian School Ajman. 2002 and 2000.</p></div>
+      <div data-tags="edu"><h3>Languages</h3><p>Fluent in English, Hindi and Malayalam. Moderate Tamil.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="wrap">
+    <h2>Toolkit</h2>
+    <div class="scroll">
+      <table>
+        <tr data-tags="qa"><th>Testing</th><td>Manual and automated testing, functional, regression, sanity, E2E, exploratory, API, DB and volume testing. Selenium, Cucumber and Gherkin, TestNG report analysis, Postman, JIRA, Zephyr.</td></tr>
+        <tr data-tags="qa soc"><th>Code and data</th><td>Java, Java 8, Spring Boot, SQL, MySQL, T-SQL, XSLT, HTML, CSS, JavaScript, Angular, Bootstrap, PHP, .NET, Python (basic), Bash. Eclipse IDE and Android Studio.</td></tr>
+        <tr data-tags="soc qa"><th>Platforms</th><td>Linux, Kali Linux, Windows PowerShell, GitLab, GitHub, Dynatrace, Kubernetes.</td></tr>
+        <tr data-tags="tw cw edu"><th>Writing and training</th><td>User manuals, help documentation (HelpNDoc), user guides, training material, MS Word, PowerPoint, Excel and Adobe InDesign.</td></tr>
+        <tr data-tags="lead"><th>Ways of working</th><td>Scrum, daily stand-ups, sprint planning, reviews and retrospectives, estimation, client communication.</td></tr>
+        <tr data-tags="tw cw qa"><th>AI tools</th><td>Claude, Microsoft Copilot and Gemini App Studio. Built agentic and voice-first AI apps for education.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Let’s talk</h2>
+    <p>I am open to roles in leadership, technical writing, QA testing, cybersecurity writing, SOC analysis and remote English teaching.</p>
+    <div class="links">
+      <a href="mailto:nisha.unni@yahoo.com">nisha.unni@yahoo.com</a>
+      <a href="tel:+919946744432">+91 99467 44432</a>
+      <a href="https://www.linkedin.com/in/nisha-unnikrishnanunny-48418018/">LinkedIn</a>
+      <a href="https://unnisnishawrites.blogspot.com/">Blog</a>
+      <a href="https://github.com/nishaunny">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var data = {
+    all:{t:"Who I am",x:"Over 7 years in software quality, plus earlier careers in technical writing, aviation data and game design. In 2026 I complete an MCA in Cyber Security, so I bring a tester’s eye for detail and a writer’s habit of making things clear. Choose a role above to see the evidence that matters most for it.",l:[]},
+    lead:{t:"Why I fit a leadership role",x:"I have led, coordinated and trained across projects, and I keep building leadership skills through formal programmes.",l:[
+      "Assistant lead of a group of 7 on the Xerox e-commerce store implementation, and the team’s voice in client meetings.",
+      "Selected for HealthEdge LeadHer and cleared round 2 of UST’s Next Gen Leadership Contest out of 100 employees.",
+      "Takes ownership of testing tasks, coordinates with teams to resolve issues, and trains new joiners."]},
+    qa:{t:"Why I fit a QA Tester role",x:"Seven-plus years of manual and automated testing across retail and healthcare products.",l:[
+      "API, UI, regression, functional, sanity, E2E, exploratory and volume testing, with Postman, SQL, Selenium, Java and Cucumber.",
+      "Tested a Reverse Sync data migration for Walmart Sam’s Club and the Workflow+ healthcare product at HealthEdge.",
+      "ISTQB certified, experienced with JIRA, Zephyr and agile ceremonies."]},
+    tw:{t:"Why I fit a Technical Writer role",x:"I have written manuals, help content and guides across aviation, e-commerce and software products, and I understand the product because I have tested it.",l:[
+      "User manual and help documents for the FliQS flight data analysis software at NeST.",
+      "User guides and requirement clarification documents for Xerox store implementations.",
+      "Help authoring with HelpNDoc, plus a published book and an active blog."]},
+    cw:{t:"Why I fit a Cybersecurity Writer role",x:"I combine a writer’s clarity with study and lab practice in security, so I can explain attacks and defences accurately.",l:[
+      "MCA in Cyber Security, with a project on session authentication attacks using Kali, DVWA and Burp Suite.",
+      "Hands-on with Nmap, Wireshark, Metasploit and Nikto, and TryHackMe labs.",
+      "Years of documentation work, and a research paper submitted for review at ICSRF 2025."]},
+    soc:{t:"Why I fit a SOC Analyst role",x:"I am early in security, with solid foundations: I have spent years reading logs, tracing defects and working methodically through evidence.",l:[
+      "Log analysis experience from Dynatrace and API testing, plus SQL and Python and Bash scripting.",
+      "Coursework in Incident Response, Network Security, VAPT and Cloud Security, with Azure and Google Cloud certificates.",
+      "Practice with Wireshark, Nmap, Burp Suite and Metasploit on Kali Linux."]},
+    edu:{t:"Why I fit a Remote English Teacher role",x:"Fluent English, a TESOL/TEFL qualification, and a record of training and writing.",l:[
+      "TESOL/TEFL programme (2018) and fluent English, Hindi and Malayalam.",
+      "Trained new QA joiners at UST, and wrote training documents and user guides throughout my career.",
+      "Mentored 10th-standard students in maths online (Project Ganitham), assisted teachers in a school, and coordinated school visits for Adopt a School. Built Aasha and MindMate AI, learning tools for autistic children and students."]}
+  };
+  var chips = document.querySelectorAll('.chip');
+  function set(r){
+    document.body.setAttribute('data-role', r);
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.r === r ? 'true':'false'); });
+    var d = data[r];
+    document.getElementById('fitTitle').textContent = d.t;
+    document.getElementById('fitText').textContent = d.x;
+    var ul = document.getElementById('fitList'); ul.innerHTML = '';
+    d.l.forEach(function(s){ var li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+    document.querySelectorAll('[data-tags]').forEach(function(el){
+      var on = r !== 'all' && el.dataset.tags.split(' ').indexOf(r) > -1;
+      el.classList.toggle('on', on);
+    });
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){ set(c.dataset.r); }); });
+  set('all');
+})();
+</script>
+</body>
+</html>
